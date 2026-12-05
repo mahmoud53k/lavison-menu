@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#104740" />
+    <meta name="description" content="Browse the Lavison drinks menu in English or Arabic." />
+    <title>Lavison Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-brand="clinics">
+    <header class="site-header">
+      <a class="brand-mark" href="#top" aria-label="Lavison menu home">
+        <img id="brand-logo" src="assets/lavison-clinics.png" alt="Lavison Clinics" />
+      </a>
+
+      <nav class="brand-switch" aria-label="Choose Lavison menu">
+        <button class="brand-choice is-active" type="button" data-brand-choice="clinics" data-i18n="clinics">Clinics</button>
+        <span class="switch-divider" aria-hidden="true"></span>
+        <button class="brand-choice" type="button" data-brand-choice="center" data-i18n="center">Center</button>
+      </nav>
+
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" class="language-choice is-active" data-language="en">EN</button>
+        <span aria-hidden="true"></span>
+        <button type="button" class="language-choice" data-language="ar">عربي</button>
+      </div>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+    <aside id="site-drawer" class="site-drawer" aria-hidden="true" aria-label="Main menu">
+      <div class="drawer-top">
+        <span class="drawer-label" data-i18n="navigation">Navigation</span>
+        <button id="drawer-close" class="icon-close" type="button" aria-label="Close menu">×</button>
+      </div>
+      <a href="#menu" class="drawer-link" data-drawer-action="browse"><span>01</span><b data-i18n="browseMenu">Browse menu</b><span class="arrow">↗</span></a>
+      <button class="drawer-link" type="button" data-drawer-action="admin"><span>02</span><b data-i18n="adminAccess">Admin access</b><span class="arrow">↗</span></button>
+      <div class="drawer-bottom">
+        <div class="drawer-brand-note" data-i18n="drawerNote">A little pause, made your way.</div>
+        <span>Lavison · <span id="drawer-brand-name">Clinics</span></span>
+      </div>
+    </aside>
+
+    <main id="menu-view">
+      <section id="top" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">A Lavison everyday pause</span></p>
+          <h1 data-i18n="heroTitle">A good cup,<br />between the moments.</h1>
+          <p class="hero-description" data-i18n="heroDescription">Coffee, comforting tea and fresh blends. Find your favourite, then take a little time for yourself.</p>
+          <a class="hero-link" href="#menu"><span data-i18n="seeMenu">Explore the menu</span><span class="hero-arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="cup-art" aria-hidden="true">
+          <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M151 83c-22-20 19-28 3-51M212 74c-18-20 18-30 2-53M273 83c-22-20 18-28 2-51" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M91 126h225l-18 130c-3 23-22 40-45 40h-99c-23 0-42-17-45-40L91 126Z" stroke="currentColor" stroke-width="3"/>
+            <path d="M315 149h28c27 0 45 21 40 45-4 21-21 36-44 36h-39" stroke="currentColor" stroke-width="3"/>
+            <path d="M122 302h161M99 319h208" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M110 147h189" stroke="currentColor" stroke-width="2" opacity=".5"/>
+            <circle cx="104" cy="94" r="5" fill="currentColor"/><circle cx="329" cy="96" r="3" fill="currentColor"/>
+          </svg>
+          <div class="cup-caption"><span data-i18n="cupCaption">Made for your moment</span><span class="caption-rule"></span></div>
+        </div>
+        <div class="hero-foot"><span data-i18n="heroFootLeft">YOUR LAVISON MENU</span><span data-i18n="heroFootRight">COFFEE · TEA · FRESH DRINKS</span></div>
+      </section>
+
+      <section id="menu" class="menu-section">
+        <div class="section-intro">
+          <div>
+            <p class="section-kicker" data-i18n="menuKicker">THE DRINKS LIST</p>
+            <h2 data-i18n="menuTitle">Choose your<br class="mobile-break" /> kind of pause.</h2>
+          </div>
+          <p class="section-note" data-i18n="menuNote">From a familiar Turkish coffee to something cool and bright. Take a look around.</p>
+        </div>
+
+        <div class="menu-tools">
+          <div id="category-filters" class="category-filters" aria-label="Filter menu by category"></div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="menu-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search the menu" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="menu-meta"><span id="results-count"></span><span class="price-note" data-i18n="priceNote">Prices copied from the current cafeteria menu</span></div>
+        <div id="menu-groups" class="menu-groups"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-mark">☕</span>
+          <p data-i18n="emptyState">No drinks match that search. Try another name.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <main id="admin-view" class="admin-view" hidden>
+      <div class="admin-wrap">
+        <button id="back-to-menu" class="back-link" type="button"><span aria-hidden="true">←</span> <span data-i18n="backToMenu">Back to menu</span></button>
+        <div id="admin-login" class="admin-login">
+          <p class="section-kicker" data-i18n="adminKicker">LAVISON MENU DESK</p>
+          <h1 data-i18n="adminTitle">Admin access</h1>
+          <p class="admin-intro" data-i18n="adminIntro">Sign in to update menu items and prices in this preview.</p>
+          <form id="login-form" class="login-form">
+            <label><span data-i18n="usernameLabel">Username</span><input name="username" autocomplete="username" required /></label>
+            <label><span data-i18n="passwordLabel">Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+            <p id="login-error" class="form-error" hidden></p>
+            <button class="primary-button" type="submit" data-i18n="signIn">Sign in</button>
+          </form>
+          <p class="demo-hint"><span data-i18n="previewLogin">Preview login</span><code id="demo-credentials">admin / lavison2026</code></p>
+        </div>
+
+        <section id="admin-panel" class="admin-panel" hidden>
+          <div class="admin-heading">
+            <div><p class="section-kicker" data-i18n="adminKicker">LAVISON MENU DESK</p><h1 data-i18n="manageMenu">Manage the menu</h1></div>
+            <div class="admin-actions">
+              <button id="change-password" class="text-button" type="button" data-i18n="changePassword">Change password</button>
+              <button id="sign-out" class="text-button" type="button" data-i18n="signOut">Sign out</button>
+            </div>
+          </div>
+          <div class="admin-summary"><span id="admin-item-count"></span><span data-i18n="savedLocally">Changes save in this browser</span></div>
+          <div class="admin-toolbar">
+            <label class="admin-search"><span class="sr-only" data-i18n="searchItems">Search items</span><input id="admin-search" type="search" data-i18n-placeholder="adminSearchPlaceholder" placeholder="Find a drink" /></label>
+            <button id="add-item" class="primary-button add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addItem">Add item</span></button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th data-i18n="itemHeading">Item</th><th data-i18n="categoryHeading">Category</th><th data-i18n="priceHeading">Price</th><th><span class="sr-only" data-i18n="actionsHeading">Actions</span></th></tr></thead>
+              <tbody id="admin-items"></tbody>
+            </table>
+          </div>
+          <div class="admin-footnote"><span class="footnote-dot"></span><span data-i18n="adminFootnote">Prices were copied from the current cafeteria menu. Please confirm them before publishing changes.</span></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> Lavison</span>
+      <span data-i18n="footerNote">Made for a little pause.</span>
+    </footer>
+
+    <div id="item-modal" class="modal-backdrop" hidden>
+      <section class="item-modal" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+        <div class="modal-heading"><div><p class="section-kicker" data-i18n="editKicker">MENU ITEM</p><h2 id="item-modal-title" data-i18n="editItem">Edit item</h2></div><button id="modal-close" class="icon-close" type="button" aria-label="Close">×</button></div>
+        <form id="item-form" class="item-form">
+          <input type="hidden" name="id" />
+          <label><span data-i18n="nameEnglish">Name in English</span><input name="name" required maxlength="80" /></label>
+          <label><span data-i18n="nameArabic">Name in Arabic</span><input name="nameAr" dir="rtl" maxlength="80" /></label>
+          <div class="form-row">
+            <label><span data-i18n="categoryHeading">Category</span><select name="category" id="item-category"></select></label>
+            <label><span data-i18n="priceHeading">Price</span><input name="price" type="number" min="0" step="1" required /></label>
+          </div>
+          <div class="photo-field">
+            <label class="photo-upload"><span data-i18n="photoLabel">Drink photo</span><input id="item-photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+            <p class="field-hint" data-i18n="photoHint">Choose a photo for this drink. It will appear on the public menu.</p>
+            <div class="photo-preview-wrap"><img id="item-photo-preview" alt="" hidden /><button id="remove-item-photo" class="text-button" type="button" hidden data-i18n="removePhoto">Remove photo</button></div>
+          </div>
+          <label class="availability-control"><input name="available" type="checkbox" checked /><span data-i18n="availableLabel">Show on public menu</span></label>
+          <p class="form-error" id="item-error" hidden></p>
+          <div class="modal-actions"><button id="delete-item" class="delete-button" type="button" hidden data-i18n="deleteItem">Delete item</button><span></span><button class="primary-button" type="submit" data-i18n="saveChanges">Save changes</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div id="password-modal" class="modal-backdrop" hidden>
+      <section class="item-modal password-modal" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+        <div class="modal-heading">
+          <div><p class="section-kicker" data-i18n="adminKicker">LAVISON MENU DESK</p><h2 id="password-modal-title" data-i18n="passwordModalTitle">Change admin password</h2></div>
+          <button id="password-modal-close" class="icon-close" type="button" aria-label="Close">×</button>
+        </div>
+        <p class="password-intro" data-i18n="passwordIntro">The username will stay admin.</p>
+        <form id="password-form" class="item-form">
+          <label><span data-i18n="currentPasswordLabel">Current password</span><input name="currentPassword" type="password" autocomplete="current-password" required /></label>
+          <label><span data-i18n="newPasswordLabel">New password</span><input name="newPassword" type="password" autocomplete="new-password" minlength="8" required /></label>
+          <label><span data-i18n="confirmPasswordLabel">Confirm new password</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required /></label>
+          <p id="password-error" class="form-error" hidden></p>
+          <p id="password-success" class="form-success" role="status" hidden></p>
+          <div class="modal-actions"><span></span><button id="password-cancel" class="text-button" type="button" data-i18n="cancel">Cancel</button><button class="primary-button" type="submit" data-i18n="saveChanges">Save changes</button></div>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
