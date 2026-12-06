@@ -54,13 +54,12 @@ This ZIP contains a complete static website release. It is packaged into its
 own folder so it can be unpacked alongside an existing release without
 overwriting the old files.
 
-For a no-downtime update, publish this release using your web host's atomic
-deployment or release-switch feature, and keep the previous release available
-for rollback. Uploading by overwriting a live folder may cause downtime; the
-ZIP alone cannot guarantee a no-downtime switch on every hosting service.
+The local preview can upload this release from its admin Update batches page.
+The ZIP is extracted into a new version and switched into use only after
+validation; previous versions remain available for rollback.
 
-The admin Update batches page reads update-batches/manifest.js and the ZIP
-files in that same folder. Keep the timestamped ZIPs there when publishing.
+Online hosting needs its own upload endpoint and atomic release switch. This
+ZIP alone cannot install itself on a remote host.
 EOF
 
 ditto -c -k --norsrc --keepParent "$PACKAGE_DIR" "$ZIP_PATH"

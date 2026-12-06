@@ -131,6 +131,13 @@
               <label class="admin-search"><span class="sr-only" data-i18n="searchItems">Search items</span><input id="admin-search" type="search" data-i18n-placeholder="adminSearchPlaceholder" placeholder="Find a drink" /></label>
               <button id="add-item" class="primary-button add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addItem">Add item</span></button>
             </div>
+            <div class="menu-csv-tools">
+              <button id="download-menu-csv" class="secondary-button" type="button" data-i18n="downloadMenuCsv">Download full menu CSV</button>
+              <label class="secondary-button csv-upload-button" for="upload-menu-csv" data-i18n="uploadMenuCsv">Upload edited CSV</label>
+              <input id="upload-menu-csv" class="sr-only" type="file" accept=".csv,text/csv" />
+            </div>
+            <p class="menu-csv-note" data-i18n="menuCsvNote">Import replaces the full menu. Keep every item you want to retain. Existing photos stay attached when the item ID is unchanged; add photos to new drinks from Edit.</p>
+            <p id="menu-csv-status" class="menu-csv-status" role="status" aria-live="polite"></p>
             <div class="admin-table-wrap">
               <table class="admin-table">
                 <thead><tr><th data-i18n="itemHeading">Item</th><th data-i18n="categoryHeading">Category</th><th data-i18n="priceHeading">Price</th><th><span class="sr-only" data-i18n="actionsHeading">Actions</span></th></tr></thead>
@@ -141,9 +148,24 @@
           </section>
           <section id="admin-updates-page" class="admin-page updates-page" role="tabpanel" aria-labelledby="admin-updates-tab" hidden>
             <p class="section-kicker" data-i18n="updatesKicker">VERSIONED WEBSITE RELEASES</p>
-            <p class="updates-intro" data-i18n="updatesIntro">Download a complete website ZIP. Each batch is saved separately so earlier versions stay available.</p>
+            <p class="updates-intro" data-i18n="updatesIntro">Upload a complete website ZIP. It becomes a new version while earlier releases stay available for rollback.</p>
+            <p class="update-current-line"><span data-i18n="currentVersionLabel">Current version</span>: <strong id="update-current-version">Original local version</strong></p>
+            <div id="update-server-warning" class="update-server-warning" hidden data-i18n="updateServerRequired">Open this preview with Open menu.command to upload and activate updates.</div>
+            <form id="update-upload-form" class="update-upload-form">
+              <label class="update-file-picker" for="update-zip-file">
+                <span data-i18n="chooseUpdateFile">Choose update ZIP</span>
+                <input id="update-zip-file" name="updateZip" type="file" accept=".zip,application/zip" required />
+              </label>
+              <p id="update-selected-file" class="update-selected-file" data-i18n="selectedFileNone">No file selected</p>
+              <div class="update-upload-actions">
+                <button id="upload-update-submit" class="primary-button" type="submit" data-i18n="uploadAndActivate">Upload and activate</button>
+                <button id="update-reload" class="secondary-button" type="button" data-i18n="reloadPreview" hidden>Reload current version</button>
+              </div>
+              <p id="update-upload-status" class="update-upload-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="update-list-heading"><h2 data-i18n="savedVersions">Saved versions</h2><p data-i18n="rollbackIntro">The active version serves the menu. Restore another version to undo a bad update.</p></div>
             <div id="update-batches-list" class="update-batch-list"></div>
-            <div class="admin-footnote"><span class="footnote-dot"></span><span data-i18n="updatesFootnote">To publish with no downtime, your website host must support switching to a new release while keeping the previous one available.</span></div>
+            <div class="admin-footnote"><span class="footnote-dot"></span><span data-i18n="updatesFootnote">Each upload is staged separately and switched into use only after it passes checks. Older versions remain available for undo.</span></div>
           </section>
         </section>
       </div>

@@ -108,7 +108,8 @@ const copy = {
     footerNote: "Made for a little pause.", backToMenu: "Back to menu", adminKicker: "LAVISON MENU DESK",
     adminTitle: "Admin access", adminIntro: "Sign in to update menu items and prices in this preview.", usernameLabel: "Username", passwordLabel: "Password", signIn: "Sign in",
     previewLogin: "Preview login", passwordUpdatedHint: "admin · password updated in this browser", manageMenu: "Manage the menu", signOut: "Sign out", savedLocally: "Changes save in this browser", searchItems: "Search items",
-    itemsTab: "Menu items", updatesTab: "Update batches", updatesKicker: "VERSIONED WEBSITE RELEASES", updatesTitle: "Update batches", updatesIntro: "Download a complete website ZIP. Each batch is saved separately so earlier versions stay available.", updatesFootnote: "To publish with no downtime, your website host must support switching to a new release while keeping the previous one available.", downloadBatch: "Download ZIP", batchCreated: (date) => `Created ${date}`, noUpdateBatches: "No update ZIPs are available yet.",
+    downloadMenuCsv: "Download full menu CSV", uploadMenuCsv: "Upload edited CSV", menuCsvNote: "Columns: id, name_en, name_ar, category, price, available. Category: Hot drinks, Turkish Coffee, Espresso-Based Hot Drinks, Iced Coffee & Frappe, or Fresh Juices & Smoothies. Blank IDs are allowed for new drinks. Import replaces the full menu, so keep every item you want to retain. Existing photos stay attached when an ID is unchanged; add new photos from Edit.", menuCsvConfirm: (count) => `Replace the full menu with ${count} rows from this CSV? Items not in the file will be removed. Photos stay with matching IDs.`, menuCsvSuccess: (count) => `Menu updated from CSV: ${count} items saved in this browser.`, menuCsvReadError: "The CSV could not be read. Save it as a UTF-8 CSV and try again.", menuCsvHeaderError: "Required columns: id, name_en, name_ar, category, price, available.", menuCsvEmptyError: "The CSV has no menu rows.", menuCsvRowError: (row, reason) => `CSV row ${row}: ${reason}`, menuCsvDuplicateId: "This item ID is used more than once.", menuCsvNameRequired: "English drink name is required.", menuCsvCategoryInvalid: "Choose a valid category from the menu list.", menuCsvPriceInvalid: "Price must be a number zero or greater.", menuCsvAvailabilityInvalid: "Available must be true or false.", menuCsvTooLarge: "The CSV file is too large. Keep it under 5 MB.", menuCsvName: "lavison-menu",
+    itemsTab: "Menu items", updatesTab: "Update batches", updatesKicker: "VERSIONED WEBSITE RELEASES", updatesTitle: "Update batches", updatesIntro: "Upload a complete website ZIP. It becomes a new version while earlier releases stay available for rollback.", updatesFootnote: "Each upload is staged separately and switched into use only after it passes checks. Older versions remain available for undo.", chooseUpdateFile: "Choose update ZIP", selectedFileNone: "No file selected", uploadAndActivate: "Upload and activate", uploadingUpdate: "Uploading and preparing the new version…", uploadSuccess: (name) => `${name} is active. Your previous versions are still saved.`, uploadFailed: "The ZIP could not be uploaded. Check that the local update server is running.", invalidZip: "Choose a valid Lavison website ZIP file.", updateServerRequired: "Open this preview with Open menu.command to upload and activate updates.", currentVersionLabel: "Current version", sourceVersion: "Original local version", savedVersions: "Saved versions", rollbackIntro: "The active version serves the menu. Restore another version to undo a bad update.", activeVersion: "Currently active", savedVersion: "Saved version", savedZipBatch: "Saved update ZIP", restoreVersion: "Undo / restore", restoringVersion: "Restoring the selected version…", restoreSuccess: (name) => `${name} is active again.`, restoreConfirm: "Switch the menu back to this saved version?", reloadPreview: "Reload current version", batchCreated: (date) => `Created ${date}`,
     adminSearchPlaceholder: "Find a drink", addItem: "Add item", itemHeading: "Item", categoryHeading: "Category", priceHeading: "Price", actionsHeading: "Actions",
     adminFootnote: "Prices were copied from the current cafeteria menu. Please confirm them before publishing changes.", editKicker: "MENU ITEM",
     editItem: "Edit item", nameEnglish: "Name in English", nameArabic: "Name in Arabic", availableLabel: "Show on public menu", deleteItem: "Delete item",
@@ -128,7 +129,8 @@ const copy = {
     footerNote: "لحظة صغيرة لنفسك.", backToMenu: "العودة للمنيو", adminKicker: "إدارة منيو لافيسون",
     adminTitle: "دخول الإدارة", adminIntro: "سجل الدخول لتعديل الأصناف والأسعار في المعاينة دي.", usernameLabel: "اسم المستخدم", passwordLabel: "كلمة المرور", signIn: "دخول",
     previewLogin: "بيانات المعاينة", passwordUpdatedHint: "admin · تم تغيير كلمة المرور على هذا المتصفح", manageMenu: "إدارة المنيو", signOut: "خروج", savedLocally: "التغييرات محفوظة على هذا المتصفح", searchItems: "ابحث عن صنف",
-    itemsTab: "أصناف المنيو", updatesTab: "دفعات التحديث", updatesKicker: "إصدارات الموقع المحفوظة", updatesTitle: "دفعات التحديث", updatesIntro: "حمّل نسخة ZIP كاملة من الموقع. كل دفعة بتتحفظ لوحدها عشان تفضل النسخ القديمة موجودة.", updatesFootnote: "النشر من غير توقف يحتاج استضافة تقدر تحول للإصدار الجديد مع الاحتفاظ بالإصدار السابق.", downloadBatch: "تحميل ZIP", batchCreated: (date) => `تاريخ الإنشاء: ${date}`, noUpdateBatches: "مفيش ملفات تحديث ZIP متاحة حاليًا.",
+    downloadMenuCsv: "تنزيل المنيو كامل CSV", uploadMenuCsv: "رفع ملف CSV بعد التعديل", menuCsvNote: "الأعمدة: id, name_en, name_ar, category, price, available. الأقسام: Hot drinks أو Turkish Coffee أو Espresso-Based Hot Drinks أو Iced Coffee & Frappe أو Fresh Juices & Smoothies. سيب ID فاضي للمشروب الجديد. رفع الملف بيستبدل المنيو كله، فسيب كل الأصناف اللي عايزها تفضل. الصور الحالية بتفضل مع الصنف لو الـ ID زي ما هو. صورة الصنف الجديد تقدر تضيفها من Edit.", menuCsvConfirm: (count) => `تستبدل المنيو كله بـ ${count} صف من الملف؟ الأصناف اللي مش موجودة في الملف هتتشال. الصور هتفضل مع الـ ID المطابق.`, menuCsvSuccess: (count) => `تم تحديث المنيو من CSV: اتحفظ ${count} صنف على هذا المتصفح.`, menuCsvReadError: "مقدرناش نقرا الملف. احفظه بصيغة UTF-8 CSV وجرب تاني.", menuCsvHeaderError: "الأعمدة المطلوبة: id, name_en, name_ar, category, price, available.", menuCsvEmptyError: "ملف CSV مفيهوش أصناف.", menuCsvRowError: (row, reason) => `الصف ${row}: ${reason}`, menuCsvDuplicateId: "نفس الـ ID مستخدم أكتر من مرة.", menuCsvNameRequired: "اسم المشروب بالإنجليزية مطلوب.", menuCsvCategoryInvalid: "اختار قسم صحيح من أقسام المنيو.", menuCsvPriceInvalid: "السعر لازم يكون رقم صفر أو أكبر.", menuCsvAvailabilityInvalid: "قيمة available لازم تكون true أو false.", menuCsvTooLarge: "ملف CSV كبير. خليه أقل من 5 ميجابايت.", menuCsvName: "lavison-menu",
+    itemsTab: "أصناف المنيو", updatesTab: "دفعات التحديث", updatesKicker: "إصدارات الموقع المحفوظة", updatesTitle: "دفعات التحديث", updatesIntro: "ارفع ملف ZIP كامل للموقع. هيتفعل كإصدار جديد مع الاحتفاظ بالإصدارات القديمة عشان تقدر ترجع لها.", updatesFootnote: "كل ملف بيتجهز في نسخة منفصلة، وبعد الفحص بيتحول الاستخدام للإصدار الجديد. الإصدارات الأقدم بتفضل موجودة للتراجع.", chooseUpdateFile: "اختار ملف تحديث ZIP", selectedFileNone: "مفيش ملف متحدد", uploadAndActivate: "ارفع وفعّل التحديث", uploadingUpdate: "جاري رفع وتجهيز الإصدار الجديد…", uploadSuccess: (name) => `تم تفعيل ${name}. الإصدارات القديمة لسه محفوظة.`, uploadFailed: "مقدرناش نرفع الملف. اتأكد إن خادم التحديث المحلي شغال.", invalidZip: "اختار ملف ZIP صالح لموقع لافيسون.", updateServerRequired: "افتح المعاينة من ملف Open menu.command عشان تقدر ترفع وتفعّل التحديثات.", currentVersionLabel: "الإصدار الحالي", sourceVersion: "الإصدار المحلي الأصلي", savedVersions: "الإصدارات المحفوظة", rollbackIntro: "الإصدار النشط هو اللي بيعرض المنيو. رجّع إصدار محفوظ لو التحديث فيه مشكلة.", activeVersion: "الإصدار النشط حاليًا", savedVersion: "إصدار محفوظ", savedZipBatch: "ملف تحديث ZIP محفوظ", restoreVersion: "تراجع / استرجاع", restoringVersion: "جاري استرجاع الإصدار المحدد…", restoreSuccess: (name) => `تم استرجاع ${name}.`, restoreConfirm: "ترجع المنيو للإصدار المحفوظ ده؟", reloadPreview: "إعادة تحميل الإصدار الحالي", batchCreated: (date) => `تاريخ الإنشاء: ${date}`,
     adminSearchPlaceholder: "ابحث عن مشروب", addItem: "إضافة صنف", itemHeading: "الصنف", categoryHeading: "القسم", priceHeading: "السعر", actionsHeading: "إجراءات",
     adminFootnote: "تم نقل الأسعار من منيو الكافيتريا الحالي. راجعها قبل نشر التغييرات.", editKicker: "صنف في المنيو",
     editItem: "تعديل الصنف", nameEnglish: "الاسم بالإنجليزية", nameArabic: "الاسم بالعربية", availableLabel: "إظهار الصنف في المنيو", deleteItem: "حذف الصنف",
@@ -279,6 +281,153 @@ function matchesQuery(item, query) {
   return [item.name, item.nameAr, categoryName(item.category)].filter(Boolean).some((value) => value.toLocaleLowerCase().includes(needle));
 }
 
+const MENU_CSV_HEADERS = ["id", "name_en", "name_ar", "category", "price", "available"];
+
+function csvCell(value) {
+  let text = String(value ?? "");
+  if (/^[\s]*[=+@]/.test(text) || /^[\s]*-[^\d]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function downloadMenuCsv() {
+  const rows = [MENU_CSV_HEADERS, ...ui.items.map((item) => {
+    const category = categories.find((entry) => entry.id === item.category);
+    return [item.id, item.name, item.nameAr || "", category?.en || item.category, item.price, item.available === false ? "false" : "true"];
+  })];
+  const csv = `\uFEFF${rows.map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${tr("menuCsvName")}-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function parseCsv(text) {
+  const input = text.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
+  let closedQuote = false;
+
+  for (let i = 0; i < input.length; i += 1) {
+    const char = input[i];
+    if (inQuotes) {
+      if (char === '"' && input[i + 1] === '"') { cell += '"'; i += 1; }
+      else if (char === '"') { inQuotes = false; closedQuote = true; }
+      else cell += char;
+      continue;
+    }
+    if (char === '"') {
+      if (cell.trim() !== "") throw new Error(tr("menuCsvReadError"));
+      cell = "";
+      inQuotes = true;
+      closedQuote = false;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+      closedQuote = false;
+    } else if (char === "\n" || char === "\r") {
+      row.push(cell);
+      if (row.some((value) => value.trim() !== "")) rows.push(row);
+      row = [];
+      cell = "";
+      closedQuote = false;
+      if (char === "\r" && input[i + 1] === "\n") i += 1;
+    } else if (closedQuote) {
+      if (!/\s/.test(char)) throw new Error(tr("menuCsvReadError"));
+    } else {
+      cell += char;
+    }
+  }
+  if (inQuotes) throw new Error(tr("menuCsvReadError"));
+  row.push(cell);
+  if (row.some((value) => value.trim() !== "")) rows.push(row);
+  return rows;
+}
+
+function csvColumnIndexes(header) {
+  const normalized = header.map((value) => value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""));
+  const aliases = { name: "name_en", name_english: "name_en", namear: "name_ar", name_arabic: "name_ar", arabic_name: "name_ar", available_on_menu: "available" };
+  const canonical = normalized.map((key) => aliases[key] || key);
+  const indexes = {};
+  canonical.forEach((key, index) => {
+    if (MENU_CSV_HEADERS.includes(key)) {
+      if (indexes[key] !== undefined) throw new Error(tr("menuCsvHeaderError"));
+      indexes[key] = index;
+    }
+  });
+  if (MENU_CSV_HEADERS.some((key) => indexes[key] === undefined)) throw new Error(tr("menuCsvHeaderError"));
+  return indexes;
+}
+
+function csvCategory(value) {
+  const needle = value.trim().toLocaleLowerCase();
+  return categories.find((category) => category.id.toLocaleLowerCase() === needle
+    || category.en.toLocaleLowerCase() === needle
+    || category.ar.toLocaleLowerCase() === needle);
+}
+
+function parseMenuCsv(text) {
+  const rows = parseCsv(text);
+  if (rows.length < 2) throw new Error(tr("menuCsvEmptyError"));
+  if (rows.length > 5001) throw new Error(tr("menuCsvReadError"));
+  const indexes = csvColumnIndexes(rows[0]);
+  const previousById = new Map(ui.items.map((item) => [String(item.id), item]));
+  const usedIds = new Set();
+  return rows.slice(1).map((row, rowIndex) => {
+    const line = rowIndex + 2;
+    if (row.length > rows[0].length && row.slice(rows[0].length).some((value) => value.trim() !== "")) {
+      throw new Error(tr("menuCsvRowError")(line, tr("menuCsvReadError")));
+    }
+    const get = (key) => String(row[indexes[key]] ?? "").trim();
+    const name = get("name_en");
+    const nameAr = get("name_ar");
+    const category = csvCategory(get("category"));
+    const priceText = get("price").replace(/,/g, "");
+    const price = Number(priceText);
+    const rawAvailability = get("available").toLowerCase();
+    const availableText = ({ yes: "true", no: "false", "1": "true", "0": "false" })[rawAvailability] || rawAvailability;
+    let id = get("id");
+    if (!name) throw new Error(tr("menuCsvRowError")(line, tr("menuCsvNameRequired")));
+    if (!category) throw new Error(tr("menuCsvRowError")(line, tr("menuCsvCategoryInvalid")));
+    if (!priceText || !Number.isFinite(price) || price < 0) throw new Error(tr("menuCsvRowError")(line, tr("menuCsvPriceInvalid")));
+    if (!["true", "false"].includes(availableText)) throw new Error(tr("menuCsvRowError")(line, tr("menuCsvAvailabilityInvalid")));
+    if (!id) {
+      id = idFromName(name);
+      let suffix = 2;
+      const baseId = id;
+      while (usedIds.has(id) || previousById.has(id)) { id = `${baseId}-${suffix}`; suffix += 1; }
+    }
+    if (usedIds.has(id)) throw new Error(tr("menuCsvRowError")(line, tr("menuCsvDuplicateId")));
+    usedIds.add(id);
+    const oldItem = previousById.get(id);
+    return { id, name, nameAr, category: category.id, price: Math.round(price), available: availableText === "true", photo: oldItem?.photo || "" };
+  });
+}
+
+async function importMenuCsv(file) {
+  const status = $("#menu-csv-status");
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { status.textContent = tr("menuCsvTooLarge"); status.classList.add("is-error"); return; }
+  try {
+    const importedItems = parseMenuCsv(await file.text());
+    if (!confirm(tr("menuCsvConfirm")(importedItems.length))) return;
+    ui.items = importedItems;
+    saveItems();
+    status.textContent = tr("menuCsvSuccess")(importedItems.length);
+    status.classList.remove("is-error");
+  } catch (error) {
+    status.textContent = error.message || tr("menuCsvReadError");
+    status.classList.add("is-error");
+  } finally {
+    $("#upload-menu-csv").value = "";
+  }
+}
+
 function renderMenu() {
   const visible = ui.items.filter((item) => item.available !== false && (ui.category === "all" || item.category === ui.category) && matchesQuery(item, ui.query));
   if (ui.activeDrinkId && !visible.some((item) => item.id === ui.activeDrinkId)) ui.activeDrinkId = null;
@@ -349,26 +498,128 @@ function renderAdmin() {
   $$('[data-edit-id]').forEach((button) => button.addEventListener("click", () => openItemModal(button.dataset.editId)));
 }
 
-function renderUpdateBatches() {
+async function renderUpdateBatches(state = null) {
   const list = $("#update-batches-list");
-  if (!list) return;
-  const batches = Array.isArray(window.LAVISON_UPDATE_BATCHES) ? window.LAVISON_UPDATE_BATCHES : [];
-  const validBatches = batches.filter((batch) => typeof batch.file === "string" && /^lavison-menu-update-[\d-]+\.zip$/.test(batch.file));
-  if (!validBatches.length) {
-    list.innerHTML = `<p class="update-empty">${tr("noUpdateBatches")}</p>`;
+  if (!list || $("#admin-updates-page").hidden) return;
+  try {
+    if (!state) {
+      const response = await fetch("/__local/update-state", { cache: "no-store" });
+      if (!response.ok) throw new Error("Local update server is unavailable.");
+      state = await response.json();
+    }
+    $("#update-server-warning").hidden = true;
+    $("#update-upload-form").hidden = false;
+    const active = state.releases.find((release) => release.active);
+    $("#update-current-version").textContent = active
+      ? (active.id === "source" ? tr("sourceVersion") : active.name)
+      : tr("sourceVersion");
+    list.innerHTML = state.releases.map((release) => {
+      const isSource = release.id === "source";
+      const title = isSource ? tr("sourceVersion") : String(release.name || release.id);
+      const created = release.createdAt ? new Date(release.createdAt) : null;
+      const date = created && !Number.isNaN(created.getTime())
+        ? created.toLocaleString(ui.lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+        : "";
+      const status = release.active ? tr("activeVersion") : (release.batchOnly ? tr("savedZipBatch") : tr("savedVersion"));
+      const restore = release.active ? `<span class="version-active-mark">${tr("activeVersion")}</span>`
+        : release.batchOnly
+          ? `<button class="secondary-button restore-release" type="button" data-restore-archive="${escapeHtml(release.archive)}">${tr("restoreVersion")}</button>`
+          : `<button class="secondary-button restore-release" type="button" data-restore-release="${escapeHtml(release.id)}">${tr("restoreVersion")}</button>`;
+      return `<article class="update-batch-card">
+        <div class="update-batch-info"><span class="update-batch-label">${status}</span><h3>${escapeHtml(title)}</h3><p>${date ? escapeHtml(tr("batchCreated")(date)) : ""}</p></div>
+        ${restore}
+      </article>`;
+    }).join("");
+    $$('[data-restore-release]').forEach((button) => button.addEventListener("click", () => restoreLocalRelease(button.dataset.restoreRelease)));
+    $$('[data-restore-archive]').forEach((button) => button.addEventListener("click", () => restoreSavedArchive(button.dataset.restoreArchive)));
+  } catch {
+    $("#update-server-warning").hidden = false;
+    $("#update-upload-form").hidden = true;
+    $("#update-current-version").textContent = tr("sourceVersion");
+    list.innerHTML = "";
+  }
+}
+
+function showUpdateStatus(message, isError = false) {
+  const status = $("#update-upload-status");
+  status.textContent = message;
+  status.classList.toggle("is-error", isError);
+}
+
+function updateReloadButton() {
+  $("#update-reload").hidden = false;
+}
+
+async function restoreLocalRelease(releaseId) {
+  if (!confirm(tr("restoreConfirm"))) return;
+  showUpdateStatus(tr("restoringVersion"));
+  try {
+    const response = await fetch("/__local/activate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Lavison-Local-Update": "1" },
+      body: JSON.stringify({ releaseId })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || tr("uploadFailed"));
+    await renderUpdateBatches(result.state);
+    const active = result.state.releases.find((release) => release.active);
+    showUpdateStatus(tr("restoreSuccess")(active?.name || tr("sourceVersion")));
+    updateReloadButton();
+  } catch (error) {
+    showUpdateStatus(error.message || tr("uploadFailed"), true);
+  }
+}
+
+async function restoreSavedArchive(archive) {
+  if (!confirm(tr("restoreConfirm"))) return;
+  showUpdateStatus(tr("restoringVersion"));
+  try {
+    const response = await fetch("/__local/restore-archive", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Lavison-Local-Update": "1" },
+      body: JSON.stringify({ archive })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || tr("uploadFailed"));
+    await renderUpdateBatches(result.state);
+    const active = result.state.releases.find((release) => release.active);
+    showUpdateStatus(tr("restoreSuccess")(active?.name || tr("sourceVersion")));
+    updateReloadButton();
+  } catch (error) {
+    showUpdateStatus(error.message || tr("uploadFailed"), true);
+  }
+}
+
+async function uploadLocalRelease(file) {
+  if (!file || !file.name.toLowerCase().endsWith(".zip")) {
+    showUpdateStatus(tr("invalidZip"), true);
     return;
   }
-  list.innerHTML = validBatches.map((batch) => {
-    const created = new Date(batch.createdAt);
-    const date = Number.isNaN(created.getTime())
-      ? String(batch.createdAt || "")
-      : created.toLocaleString(ui.lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-    const title = batch.file.replace(/\.zip$/i, "");
-    return `<article class="update-batch-card">
-      <div class="update-batch-info"><span class="update-batch-label">${tr("updatesTab")}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(tr("batchCreated")(date))}</p></div>
-      <a class="primary-button update-download" href="update-batches/${encodeURIComponent(batch.file)}" download="${escapeHtml(batch.file)}">${tr("downloadBatch")}</a>
-    </article>`;
-  }).join("");
+  const button = $("#upload-update-submit");
+  button.disabled = true;
+  showUpdateStatus(tr("uploadingUpdate"));
+  try {
+    const response = await fetch("/__local/upload-update", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/zip",
+        "X-Update-Filename": encodeURIComponent(file.name),
+        "X-Lavison-Local-Update": "1"
+      },
+      body: file
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || tr("uploadFailed"));
+    await renderUpdateBatches(result.state);
+    showUpdateStatus(tr("uploadSuccess")(result.release.name));
+    updateReloadButton();
+    $("#update-upload-form").reset();
+    $("#update-selected-file").textContent = tr("selectedFileNone");
+  } catch (error) {
+    showUpdateStatus(error.message || tr("uploadFailed"), true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function setAdminTab(page) {
@@ -518,7 +769,21 @@ applyLanguage();
 
 $("#menu-search").addEventListener("input", (event) => { ui.query = event.target.value; renderMenu(); });
 $("#admin-search").addEventListener("input", (event) => { ui.adminQuery = event.target.value; renderAdmin(); });
+$("#download-menu-csv").addEventListener("click", downloadMenuCsv);
+$("#upload-menu-csv").addEventListener("change", (event) => importMenuCsv(event.currentTarget.files?.[0]));
 $$('[data-admin-tab]').forEach((button) => button.addEventListener("click", () => setAdminTab(button.dataset.adminTab)));
+$("#update-zip-file").addEventListener("change", (event) => {
+  const file = event.currentTarget.files?.[0];
+  $("#update-selected-file").textContent = file?.name || tr("selectedFileNone");
+  $("#update-upload-status").textContent = "";
+});
+$("#update-upload-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  uploadLocalRelease($("#update-zip-file").files?.[0]);
+});
+$("#update-reload").addEventListener("click", () => {
+  window.location.href = `/?brand=${encodeURIComponent(ui.brand)}&view=admin&refresh=1`;
+});
 $("#menu-toggle").addEventListener("click", () => $("#menu-toggle").getAttribute("aria-expanded") === "true" ? closeDrawer() : openDrawer());
 $("#drawer-close").addEventListener("click", closeDrawer);
 $("#drawer-scrim").addEventListener("click", closeDrawer);
