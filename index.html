@@ -115,24 +115,36 @@
 
         <section id="admin-panel" class="admin-panel" hidden>
           <div class="admin-heading">
-            <div><p class="section-kicker" data-i18n="adminKicker">LAVISON MENU DESK</p><h1 data-i18n="manageMenu">Manage the menu</h1></div>
+            <div><p class="section-kicker" data-i18n="adminKicker">LAVISON MENU DESK</p><h1 id="admin-page-title" data-i18n="manageMenu">Manage the menu</h1></div>
             <div class="admin-actions">
               <button id="change-password" class="text-button" type="button" data-i18n="changePassword">Change password</button>
               <button id="sign-out" class="text-button" type="button" data-i18n="signOut">Sign out</button>
             </div>
           </div>
-          <div class="admin-summary"><span id="admin-item-count"></span><span data-i18n="savedLocally">Changes save in this browser</span></div>
-          <div class="admin-toolbar">
-            <label class="admin-search"><span class="sr-only" data-i18n="searchItems">Search items</span><input id="admin-search" type="search" data-i18n-placeholder="adminSearchPlaceholder" placeholder="Find a drink" /></label>
-            <button id="add-item" class="primary-button add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addItem">Add item</span></button>
+          <div class="admin-page-tabs" role="tablist" aria-label="Admin pages">
+            <button id="admin-items-tab" class="admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="admin-items-page" data-admin-tab="items" data-i18n="itemsTab">Menu items</button>
+            <button id="admin-updates-tab" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-updates-page" data-admin-tab="updates" data-i18n="updatesTab">Update batches</button>
           </div>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th data-i18n="itemHeading">Item</th><th data-i18n="categoryHeading">Category</th><th data-i18n="priceHeading">Price</th><th><span class="sr-only" data-i18n="actionsHeading">Actions</span></th></tr></thead>
-              <tbody id="admin-items"></tbody>
-            </table>
-          </div>
-          <div class="admin-footnote"><span class="footnote-dot"></span><span data-i18n="adminFootnote">Prices were copied from the current cafeteria menu. Please confirm them before publishing changes.</span></div>
+          <section id="admin-items-page" class="admin-page" role="tabpanel" aria-labelledby="admin-items-tab">
+            <div class="admin-summary"><span id="admin-item-count"></span><span data-i18n="savedLocally">Changes save in this browser</span></div>
+            <div class="admin-toolbar">
+              <label class="admin-search"><span class="sr-only" data-i18n="searchItems">Search items</span><input id="admin-search" type="search" data-i18n-placeholder="adminSearchPlaceholder" placeholder="Find a drink" /></label>
+              <button id="add-item" class="primary-button add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addItem">Add item</span></button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th data-i18n="itemHeading">Item</th><th data-i18n="categoryHeading">Category</th><th data-i18n="priceHeading">Price</th><th><span class="sr-only" data-i18n="actionsHeading">Actions</span></th></tr></thead>
+                <tbody id="admin-items"></tbody>
+              </table>
+            </div>
+            <div class="admin-footnote"><span class="footnote-dot"></span><span data-i18n="adminFootnote">Prices were copied from the current cafeteria menu. Please confirm them before publishing changes.</span></div>
+          </section>
+          <section id="admin-updates-page" class="admin-page updates-page" role="tabpanel" aria-labelledby="admin-updates-tab" hidden>
+            <p class="section-kicker" data-i18n="updatesKicker">VERSIONED WEBSITE RELEASES</p>
+            <p class="updates-intro" data-i18n="updatesIntro">Download a complete website ZIP. Each batch is saved separately so earlier versions stay available.</p>
+            <div id="update-batches-list" class="update-batch-list"></div>
+            <div class="admin-footnote"><span class="footnote-dot"></span><span data-i18n="updatesFootnote">To publish with no downtime, your website host must support switching to a new release while keeping the previous one available.</span></div>
+          </section>
         </section>
       </div>
     </main>
@@ -183,6 +195,7 @@
       </section>
     </div>
 
+    <script src="update-batches/manifest.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

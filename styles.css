@@ -186,6 +186,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .form-error { margin: 0; color: var(--danger); font-size: 11px; }
 .admin-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .admin-heading .section-kicker { display: block; }
+.admin-page-tabs { display: flex; gap: 24px; margin: 26px 0 0; border-bottom: 1px solid var(--line); }
+.admin-tab { position: relative; padding: 0 2px 12px; border: 0; background: transparent; color: #83918a; cursor: pointer; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+.admin-tab::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: transparent; content: ""; }
+.admin-tab:hover, .admin-tab.is-active { color: var(--forest); }
+.admin-tab.is-active::after { background: var(--accent); }
+.updates-page { padding-top: 27px; }
+.updates-page > .section-kicker { margin-bottom: 12px; }
+.updates-intro { max-width: 580px; margin: 0; color: #77867f; font-size: 12px; line-height: 1.8; }
+.update-batch-list { display: grid; gap: 12px; margin-top: 25px; }
+.update-batch-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 20px; border: 1px solid var(--line); background: var(--white); }
+.update-batch-info { min-width: 0; }
+.update-batch-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.update-batch-info h3 { overflow-wrap: anywhere; margin: 5px 0 3px; color: var(--forest); font-size: 15px; font-weight: 600; }
+.update-batch-info p { margin: 0; color: #88958f; font-size: 10px; }
+.update-download { flex: 0 0 auto; text-decoration: none; }
+.update-empty { margin: 0; padding: 20px; border: 1px solid var(--line); color: #77867f; font-size: 12px; }
 .admin-summary { display: flex; justify-content: space-between; margin: 24px 0 19px; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #85918a; font-size: 10px; }
 .admin-summary span:first-child { color: var(--forest); font-weight: 600; }
 .admin-toolbar { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 14px; }
@@ -256,6 +272,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 [dir="rtl"] .drawer-link .arrow { text-align: left; }
 [dir="rtl"] .drawer-bottom { text-align: right; }
 [dir="rtl"] .admin-heading, [dir="rtl"] .admin-summary, [dir="rtl"] .admin-toolbar { direction: rtl; }
+[dir="rtl"] .admin-page-tabs { direction: rtl; }
+[dir="rtl"] .update-batch-card { direction: rtl; }
 [dir="rtl"] .back-link { direction: rtl; }
 [dir="rtl"] .admin-table { direction: rtl; text-align: right; }
 [dir="rtl"] .admin-table th:last-child, [dir="rtl"] .admin-table td:last-child { text-align: left; }
@@ -329,6 +347,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .back-link { margin-bottom: 38px; }
   .admin-wrap h1 { font-size: 42px; }
   .admin-heading { align-items: start; }
+  .admin-page-tabs { gap: 18px; margin-top: 22px; }
+  .update-batch-card { align-items: stretch; flex-direction: column; gap: 15px; padding: 16px; }
+  .update-download { width: 100%; }
   .admin-summary { font-size: 9px; }
   .admin-toolbar { align-items: stretch; }
   .admin-search { min-width: 0; }

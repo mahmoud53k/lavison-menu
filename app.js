@@ -108,6 +108,7 @@ const copy = {
     footerNote: "Made for a little pause.", backToMenu: "Back to menu", adminKicker: "LAVISON MENU DESK",
     adminTitle: "Admin access", adminIntro: "Sign in to update menu items and prices in this preview.", usernameLabel: "Username", passwordLabel: "Password", signIn: "Sign in",
     previewLogin: "Preview login", passwordUpdatedHint: "admin · password updated in this browser", manageMenu: "Manage the menu", signOut: "Sign out", savedLocally: "Changes save in this browser", searchItems: "Search items",
+    itemsTab: "Menu items", updatesTab: "Update batches", updatesKicker: "VERSIONED WEBSITE RELEASES", updatesTitle: "Update batches", updatesIntro: "Download a complete website ZIP. Each batch is saved separately so earlier versions stay available.", updatesFootnote: "To publish with no downtime, your website host must support switching to a new release while keeping the previous one available.", downloadBatch: "Download ZIP", batchCreated: (date) => `Created ${date}`, noUpdateBatches: "No update ZIPs are available yet.",
     adminSearchPlaceholder: "Find a drink", addItem: "Add item", itemHeading: "Item", categoryHeading: "Category", priceHeading: "Price", actionsHeading: "Actions",
     adminFootnote: "Prices were copied from the current cafeteria menu. Please confirm them before publishing changes.", editKicker: "MENU ITEM",
     editItem: "Edit item", nameEnglish: "Name in English", nameArabic: "Name in Arabic", availableLabel: "Show on public menu", deleteItem: "Delete item",
@@ -127,6 +128,7 @@ const copy = {
     footerNote: "لحظة صغيرة لنفسك.", backToMenu: "العودة للمنيو", adminKicker: "إدارة منيو لافيسون",
     adminTitle: "دخول الإدارة", adminIntro: "سجل الدخول لتعديل الأصناف والأسعار في المعاينة دي.", usernameLabel: "اسم المستخدم", passwordLabel: "كلمة المرور", signIn: "دخول",
     previewLogin: "بيانات المعاينة", passwordUpdatedHint: "admin · تم تغيير كلمة المرور على هذا المتصفح", manageMenu: "إدارة المنيو", signOut: "خروج", savedLocally: "التغييرات محفوظة على هذا المتصفح", searchItems: "ابحث عن صنف",
+    itemsTab: "أصناف المنيو", updatesTab: "دفعات التحديث", updatesKicker: "إصدارات الموقع المحفوظة", updatesTitle: "دفعات التحديث", updatesIntro: "حمّل نسخة ZIP كاملة من الموقع. كل دفعة بتتحفظ لوحدها عشان تفضل النسخ القديمة موجودة.", updatesFootnote: "النشر من غير توقف يحتاج استضافة تقدر تحول للإصدار الجديد مع الاحتفاظ بالإصدار السابق.", downloadBatch: "تحميل ZIP", batchCreated: (date) => `تاريخ الإنشاء: ${date}`, noUpdateBatches: "مفيش ملفات تحديث ZIP متاحة حاليًا.",
     adminSearchPlaceholder: "ابحث عن مشروب", addItem: "إضافة صنف", itemHeading: "الصنف", categoryHeading: "القسم", priceHeading: "السعر", actionsHeading: "إجراءات",
     adminFootnote: "تم نقل الأسعار من منيو الكافيتريا الحالي. راجعها قبل نشر التغييرات.", editKicker: "صنف في المنيو",
     editItem: "تعديل الصنف", nameEnglish: "الاسم بالإنجليزية", nameArabic: "الاسم بالعربية", availableLabel: "إظهار الصنف في المنيو", deleteItem: "حذف الصنف",
@@ -229,10 +231,13 @@ function applyLanguage() {
   });
   $$("[data-i18n-placeholder]").forEach((element) => { element.placeholder = tr(element.dataset.i18nPlaceholder); });
   updatePreviewCredentials();
+  const updatesTabActive = $("#admin-updates-tab")?.getAttribute("aria-selected") === "true";
+  if ($("#admin-page-title")) $("#admin-page-title").textContent = tr(updatesTabActive ? "updatesTitle" : "manageMenu");
   $$("[data-language]").forEach((button) => button.classList.toggle("is-active", button.dataset.language === ui.lang));
   renderFilters();
   renderMenu();
   renderAdmin();
+  renderUpdateBatches();
 }
 
 function setLanguage(language) {
@@ -344,6 +349,40 @@ function renderAdmin() {
   $$('[data-edit-id]').forEach((button) => button.addEventListener("click", () => openItemModal(button.dataset.editId)));
 }
 
+function renderUpdateBatches() {
+  const list = $("#update-batches-list");
+  if (!list) return;
+  const batches = Array.isArray(window.LAVISON_UPDATE_BATCHES) ? window.LAVISON_UPDATE_BATCHES : [];
+  const validBatches = batches.filter((batch) => typeof batch.file === "string" && /^lavison-menu-update-[\d-]+\.zip$/.test(batch.file));
+  if (!validBatches.length) {
+    list.innerHTML = `<p class="update-empty">${tr("noUpdateBatches")}</p>`;
+    return;
+  }
+  list.innerHTML = validBatches.map((batch) => {
+    const created = new Date(batch.createdAt);
+    const date = Number.isNaN(created.getTime())
+      ? String(batch.createdAt || "")
+      : created.toLocaleString(ui.lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    const title = batch.file.replace(/\.zip$/i, "");
+    return `<article class="update-batch-card">
+      <div class="update-batch-info"><span class="update-batch-label">${tr("updatesTab")}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(tr("batchCreated")(date))}</p></div>
+      <a class="primary-button update-download" href="update-batches/${encodeURIComponent(batch.file)}" download="${escapeHtml(batch.file)}">${tr("downloadBatch")}</a>
+    </article>`;
+  }).join("");
+}
+
+function setAdminTab(page) {
+  const showUpdates = page === "updates";
+  $("#admin-items-page").hidden = showUpdates;
+  $("#admin-updates-page").hidden = !showUpdates;
+  $("#admin-items-tab").classList.toggle("is-active", !showUpdates);
+  $("#admin-updates-tab").classList.toggle("is-active", showUpdates);
+  $("#admin-items-tab").setAttribute("aria-selected", String(!showUpdates));
+  $("#admin-updates-tab").setAttribute("aria-selected", String(showUpdates));
+  $("#admin-page-title").textContent = tr(showUpdates ? "updatesTitle" : "manageMenu");
+  if (showUpdates) renderUpdateBatches();
+}
+
 function showMenuView() {
   $("#admin-view").hidden = true;
   $("#menu-view").hidden = false;
@@ -358,6 +397,7 @@ function showAdminView() {
   $("#admin-login").hidden = ui.isAdmin;
   $("#admin-panel").hidden = !ui.isAdmin;
   history.replaceState({}, "", `${location.pathname}?brand=${ui.brand}&view=admin`);
+  setAdminTab("items");
   renderAdmin();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -478,6 +518,7 @@ applyLanguage();
 
 $("#menu-search").addEventListener("input", (event) => { ui.query = event.target.value; renderMenu(); });
 $("#admin-search").addEventListener("input", (event) => { ui.adminQuery = event.target.value; renderAdmin(); });
+$$('[data-admin-tab]').forEach((button) => button.addEventListener("click", () => setAdminTab(button.dataset.adminTab)));
 $("#menu-toggle").addEventListener("click", () => $("#menu-toggle").getAttribute("aria-expanded") === "true" ? closeDrawer() : openDrawer());
 $("#drawer-close").addEventListener("click", closeDrawer);
 $("#drawer-scrim").addEventListener("click", closeDrawer);
